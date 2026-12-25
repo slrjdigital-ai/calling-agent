@@ -1,0 +1,12 @@
+{
+  "name": "slrj-priya-calling-agent",
+  "version": "1.0.0",
+  "description": "Priya — AI phone assistant & lead capture system for SLRJ Digital",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

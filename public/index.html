@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priya — SLRJ Digital AI Phone Assistant</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <h1>SLRJ Digital <span>• Priya AI</span></h1>
+          <p>AI Phone Assistant &amp; Lead Capture Console</p>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <span class="badge" id="liveCallsBadge">Live Calls: 0</span>
+        <span class="badge" id="engineBadge">Engine: Loading...</span>
+        <span class="badge badge-subtle">Ongole • Hyderabad • AP &amp; TS</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Column: Phone Call Interface -->
+      <section class="panel call-panel">
+        <div class="call-header">
+          <div class="avatar-wrap" id="avatarWrap">
+            <div class="avatar-ring"></div>
+            <div class="avatar-core">P</div>
+          </div>
+          <div class="caller-meta">
+            <h2>Priya</h2>
+            <p class="call-status" id="callStatus">Ready to start call</p>
+          </div>
+          <div class="call-timer" id="callTimer">00:00</div>
+        </div>
+
+        <div class="call-controls">
+          <button class="btn btn-primary" id="startCallBtn">Start Call</button>
+          <button class="btn btn-danger" id="endCallBtn" disabled>End Call</button>
+          <button class="btn btn-secondary" id="micBtn" disabled>Mic Off</button>
+          <button class="btn btn-secondary" id="ttsBtn">Voice: On</button>
+          <button class="btn btn-ghost" id="transferBtn" disabled>Transfer</button>
+          <select id="languageSelect" class="select-lang" title="Preferred language">
+            <option value="auto">Lang: Auto</option>
+            <option value="en">English</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+
+        <div class="transcript" id="transcript">
+          <div class="empty-state">
+            Click <strong>Start Call</strong> to speak with Priya using your microphone or text chat.
+          </div>
+        </div>
+
+        <div class="quick-prompts">
+          <button class="chip" data-msg="What are your starting prices?">Pricing</button>
+          <button class="chip" data-msg="Tell me about the New Year offer">New Year Offer</button>
+          <button class="chip" data-msg="How do milestone payments work?">Payments</button>
+          <button class="chip" data-msg="నమస్కారం, నాకు ఒక బిజినెస్ వెబ్‌సైట్ కావాలి">Telugu Test</button>
+          <button class="chip" data-msg="नमस्ते, मुझे एक ई-कॉमर्स वेबसाइट चाहिए">Hindi Test</button>
+          <button class="chip" data-msg="I want to speak to a real person">Human Transfer</button>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Start a call to speak or type..."
+            autocomplete="off"
+            disabled
+          />
+          <button type="submit" class="btn btn-primary" id="sendBtn" disabled>Send</button>
+        </form>
+      </section>
+
+      <!-- Right Column: Lead Capture, Saved Leads & Setup -->
+      <section class="panel side-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="live">Live Lead</button>
+          <button class="tab" data-tab="leads">Saved Leads (<span id="leadCount">0</span>)</button>
+          <button class="tab" data-tab="setup">Setup &amp; Info</button>
+        </div>
+
+        <!-- Live Lead Tab -->
+        <div class="tab-content active" id="tab-live">
+          <div class="progress-card">
+            <div class="progress-row">
+              <span>Lead Completion</span>
+              <strong id="progressLabel">0 / 8 fields</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="lead-fields" id="leadFields"></div>
+
+          <div class="side-actions">
+            <button class="btn btn-primary" id="saveLeadBtn">Save Lead Now</button>
+            <button class="btn btn-secondary" id="copyLeadBtn">Copy Summary</button>
+            <button class="btn btn-ghost" id="resetCallBtn">New Call</button>
+          </div>
+        </div>
+
+        <!-- Saved Leads Tab -->
+        <div class="tab-content" id="tab-leads">
+          <div class="leads-toolbar">
+            <p class="muted">Captured leads are saved to <code>data/leads.json</code></p>
+            <a class="btn btn-secondary btn-sm" href="/api/leads/export">Export CSV</a>
+          </div>
+          <div class="saved-leads-list" id="savedLeadsList"></div>
+        </div>
+
+        <!-- Setup & Info Tab -->
+        <div class="tab-content" id="tab-setup">
+          <div class="info-block">
+            <h3>SLRJ Digital Reference</h3>
+            <ul>
+              <li><strong>Founder:</strong> Shahid Kouluri</li>
+              <li><strong>Location:</strong> Ongole (serves Hyderabad, AP &amp; TS)</li>
+              <li><strong>Contact:</strong> hello@slrjdigital.in • +91 84669 74408</li>
+              <li><strong>Milestones:</strong> 30% start • 35% prototype • 35% handover</li>
+              <li><strong>Ownership:</strong> Full source code + 30 days post-launch support</li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>Starting Prices</h3>
+            <ul>
+              <li>Website redesign: from ₹12,999</li>
+              <li>Business website: from ₹14,999</li>
+              <li>E-commerce store: from ₹24,999</li>
+              <li>Custom web app: from ₹39,999</li>
+              <li>Maintenance: Basic ₹999 • Growth ₹2,499 • Pro ₹4,999 /mo</li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>Connect Real AI (Optional)</h3>
+            <p class="muted">Copy <code>.env.example</code> to <code>.env</code> and add your key:</p>
+            <pre>GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-2.5-flash
+TRANSFER_NUMBER=+91 84669 74408</pre>
+          </div>
+
+          <div class="info-block">
+            <h3>Connect Real Phone (Twilio)</h3>
+            <p class="muted">Point your Twilio phone number voice webhook (POST) to:</p>
+            <pre id="twilioUrl">https://&lt;your-domain&gt;/twilio/voice</pre>
+            <p class="muted">Includes automatic speech gather &amp; transfer fallback to <code id="transferDisplay">+91 84669 74408</code>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
